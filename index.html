@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2c3e50" />
+    <meta name="description" content="Cardápio online do restaurante Bendita & Marmitaria" />
+
+    <title>Bendita & Marmitaria - Cardápio Online</title>
+
+    <!-- Open Graph tags para redes sociais -->
+    <meta property="og:title" content="Bendita & Marmitaria - Cardápio Online" />
+    <meta property="og:description" content="Culinária brasileira com toque especial. Confira nosso cardápio!" />
+    <meta property="og:type" content="website" />
+
+    <!-- Fontes do Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Estilos de carregamento inicial */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        #root {
+            min-height: 100vh;
+        }
+
+        /* Tela de carregamento */
+        .loading-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+        }
+
+        .loading-spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Tela de carregamento inicial (some quando React carrega) -->
+    <div id="loading" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <h2>Carregando Cardápio...</h2>
+        <p>Por favor, aguarde um momento</p>
+    </div>
+
+    <noscript>
+        <div style="
+            text-align: center;
+            padding: 50px;
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            border-radius: 5px;
+            margin: 20px;
+        ">
+            <h2>JavaScript Necessário</h2>
+            <p>Este cardápio online requer JavaScript para funcionar corretamente.</p>
+            <p>Por favor, habilite o JavaScript no seu navegador e recarregue a página.</p>
+        </div>
+    </noscript>
+
+    <!-- Onde o React vai renderizar a aplicação -->
+    <div id="root"></div>
+
+    <script>
+        // Esconde a tela de carregamento quando o React carregar
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                var loading = document.getElementById('loading');
+                if (loading) {
+                    loading.style.display = 'none';
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
